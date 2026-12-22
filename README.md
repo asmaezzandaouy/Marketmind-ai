@@ -11,8 +11,8 @@ MarketMind AI is a local marketing intelligence dashboard for exploring transact
 - K-Means customer segmentation based on order activity, revenue, and units, with data-derived segment descriptions and silhouette score.
 - Product recommendations informed by popularity and products bought by customers with overlapping purchase histories; cold starts use overall popularity.
 - The AI assistant can suggest products by matching a stated need to product descriptions and considering a budget, average observed price, or popularity. Category questions are answered only when the uploaded file contains a `Category` column.
-- A time ordered Random Forest monthly revenue forecast with holdout MAE. Requires sufficient dated history and clearly labels predictions as estimates.
-- Evidence-based campaign ideas with opportunity, evidence, action, audience, objective, and KPIs.
+- A time ordered Random Forest monthly revenue forecast with holdout MAE. Requires sufficient dated history and clearly labels predictions as estimates. (API only)
+- Evidence-based campaign ideas with opportunity, evidence, action, audience, objective, and KPIs. (API only)
 - A local rule-based assistant that reads the currently loaded dataset. No paid API credentials are needed.
 - Included synthetic sample data generator (240 customers, 8 products, 2024–2025 transaction dates).
 
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 .\run_marketmind.ps1
 ```
 
-The launcher starts the local FastAPI service on port 8002 and the Streamlit interface on port 8501. Open the local address printed by Streamlit. FastAPI docs are available at `http://127.0.0.1:8002/docs`. With no upload, metrics start at zero and charts remain empty. Upload `data/samples/marketmind_dunnhumby_food_sample.csv` in the sidebar, or use **Charger Dunnhumby · échantillon réel** when the source files are present under `data/raw`. The prepared CSV contains up to 20,000 actual food transaction lines sampled across the two-year source period and joined to the English product hierarchy. The sample is explicitly labeled; results are not full-dataset totals. `DAY` is a relative index rather than a calendar date, so calendar forecasting is disabled for this source. `data/raw/DUNNHUMBY_SOURCE.md` records provenance and interpretation. Other sample files remain available for interface demonstrations.
+The launcher starts the local FastAPI service on port 8002 and the Streamlit interface on port 8501. Open the local address printed by Streamlit. FastAPI docs are available at `http://127.0.0.1:8002/docs`. With no upload, metrics start at zero and charts remain empty. Upload `marketmind_dunnhumby_food_sample.csv` in the sidebar. The prepared CSV contains up to 20,000 actual food transaction lines sampled across the two-year source period and joined to the English product hierarchy. The sample is explicitly labeled; results are not full-dataset totals. `DAY` is a relative index rather than a calendar date, so calendar forecasting is disabled for this source. `data/raw/DUNNHUMBY_SOURCE.md` records provenance and interpretation. Other sample files remain available for interface demonstrations.
 
 ## Data format
 
